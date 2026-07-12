@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        .formContainer{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #6bea80;
+        }
+        .formContainer .box{
+            background-color: #f486e0;
+            padding: 20px;
+            height: 250px;
+            width: 300px;
+            border-radius: 10px;
+            box-shadow: 10px 0px 15px;
+        }
+        .formContainer .box h1{
+            font-size: 2rem;
+            margin-bottom: 10px;
+            text-align: center;
+            text-transform: capitalize;
+            font-family:Georgia, 'Times New Roman', Times, serif;
+        }
+        .formContainer .box .row input{
+            height: 30px;
+            width: 250px;
+            border: none;
+            outline: none;
+            border-radius: 4px;
+            font-size: 13px;
+            text-align: center;
+        }
+        .formContainer .box .row button{
+            height: 30px;
+            width: 100px;
+           border-radius: 5px;
+           border: none;
+           outline: none;
+           background-color: #860a69;
+           color: black;
+           scale: 0.9;
+           transition: all 0.5s ease;
+        }
+        .formContainer .box .row button:hover{
+            background-color: #3cd656;
+            scale: 1;
+        }
+
+        .popupContainer{
+            position: fixed;
+            height: 200px;
+            left: 610px;
+            pointer-events: none;
+            opacity: 0;
+            top: 260px;
+            width: 320px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-image: linear-gradient(to bottom right, white,lightyellow, yellow, yellowgreen);
+
+        }
+        .popupContainer .mainBox{
+            background-color: white;
+            height: 250px;
+            width: 250px;
+            padding: 20px;
+            border-radius: 20px 12px 20px 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        .popupContainer .mainBox .classPopup{
+            margin-bottom: 30px;
+            height: 80px;
+            width: 80px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: 900;
+            font-size: 32px;
+            background-color: crimson;
+            box-shadow: 0px 10px 5px black;
+            scale: 0.9;
+            transition: all 0.5s ease;
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+        }
+        .popupContainer .mainBox .classPopup:hover{
+            scale: 1;
+            background-color: rgb(163,8,39);
+        }
+        .row{
+            margin: 10px 0px;
+        }
+        .btn{
+            display: flex;
+            justify-content: center;
+
+        }
+    </style>
+</head>
+<body>
+    <div class="popupContainer">
+        <div class="mainBox">
+            <button><span class="classPopup">X</span></button>
+                <h1 class="log">Login Successfully!!</h1>     
+        </div>
+    </div>
+    <div class="formContainer">
+        <div class="box">
+            <h1>Log In Form</h1>
+            <div class="row">
+                <input type="text" placeholder="Enter email or phone">
+            </div>
+            <div class="row"><input type="password" placeholder="Password"></div>
+            <div class="row btn"><button>Log In</button></div>
+        </div>
+    </div>
+    <script>
+        const login=document.querySelector(".row button");
+        const goBack=document.querySelector(".popupContainer .classPopup");
+        const show=document.querySelector(".popupContainer");
+        login.addEventListener("click",()=>{
+            show.style.opacity=1;
+            show.style.pointerEvents="all";
+            login.style.opacity=0;
+        })
+        goBack.addEventListener("click",()=>{
+            show.style.opacity=0;
+            show.style.pointerEvents="none";
+        })
+
+
+    </script>
+
+</body>
+</html>
